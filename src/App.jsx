@@ -1,4 +1,11 @@
 import './App.css'
+import guitarLogo from './assets/guitar-logo.png'
+import njgoLogo from './assets/njgo-logo.png'
+import relilyLogo from './assets/relily-logo.svg'
+import subitoLogo from './assets/subitosfz-logo.svg'
+import tronimoesLogo from './assets/tronimoes-logo.png'
+import bluebridgeLogo from './assets/bluebridge-logo.svg'
+import primusLogo from './assets/primus-logo.png'
 
 const projects = [
   {
@@ -6,35 +13,41 @@ const projects = [
     description:
       'Classical guitar scores: original compositions, arrangements, and transcriptions. Free PDFs.',
     href: 'https://guitar.skelterjohn.me',
+    logo: guitarLogo,
   },
   {
     name: 'NJGO',
     description:
       'The New Jersey Guitar Orchestra (NJGO) is a classical guitar ensemble rehearsing at Kean University in Union, NJ. Meet the performers, find events, and learn how to join.',
     href: 'https://njgo.org',
+    logo: njgoLogo,
   },
   {
     name: 'bluebridge',
     description: 'Upload and annotate your guitar scores.',
     href: 'https://bluebridge.skelterjohn.me',
+    logo: bluebridgeLogo,
   },
   {
     name: 'relily',
     description:
       'A fast feedback loop for editing LilyPond files: watch, rebuild to SVG, and live-refresh a browser view.',
     href: 'https://github.com/skelterjohn/relily',
+    logo: relilyLogo,
   },
   {
     name: 'Subito SFZ',
     description:
       'A low-friction tool for creating SFZ instruments: record samples, trim/select, and write out .sfz + audio files.',
     href: 'https://github.com/skelterjohn/subitosfz',
+    logo: subitoLogo,
   },
   {
     name: 'Tronimoes',
     description: 'A chicken-foot dominoes variant, playable online.',
     href: 'https://tronimoes.com',
     repo: 'https://github.com/skelterjohn/tronimoes',
+    logo: tronimoesLogo,
   },
   {
     name: 'Primus',
@@ -42,56 +55,71 @@ const projects = [
       "An MMO where you control your companions with Python code, and they help you fight. Built as a way for kids to learn Python and AI programming.",
     href: 'https://primus-game.com',
     repo: 'https://github.com/skelterjohn/primus',
+    logo: primusLogo,
   },
 ]
+
+function CardGraphic({ project }) {
+  if (project.logo) {
+    return <img className="card-graphic" src={project.logo} alt="" />
+  }
+  return (
+    <div className="card-graphic" aria-hidden="true">
+      TBD
+    </div>
+  )
+}
 
 function App() {
   return (
     <main>
-      <h1>skelterjohn.me</h1>
-      <div className="cards">
-        {projects.map((project) =>
-          project.repo ? (
-            <div key={project.name} className="card">
-              <div className="card-graphic" aria-hidden="true">
-                TBD
-              </div>
-              <div className="card-body">
-                <h2>
-                  <a href={project.href} target="_blank" rel="noreferrer">
-                    {project.name}
+      <header>
+        <h1>skelterjohn.me</h1>
+      </header>
+      <div className="cards-scroll">
+        <div className="cards">
+          {projects.map((project) =>
+            project.repo ? (
+              <div key={project.name} className="card">
+                <CardGraphic project={project} />
+                <div className="card-body">
+                  <h2>
+                    <a href={project.href} target="_blank" rel="noreferrer">
+                      {project.name}
+                    </a>
+                  </h2>
+                  <p>{project.description}</p>
+                  <a
+                    className="card-source"
+                    href={project.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Source →
                   </a>
-                </h2>
-                <p>{project.description}</p>
-                <a
-                  className="card-source"
-                  href={project.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Source →
-                </a>
+                </div>
               </div>
-            </div>
-          ) : (
-            <a
-              key={project.name}
-              className="card"
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="card-graphic" aria-hidden="true">
-                TBD
-              </div>
-              <div className="card-body">
-                <h2>{project.name}</h2>
-                <p>{project.description}</p>
-              </div>
-            </a>
-          ),
-        )}
+            ) : (
+              <a
+                key={project.name}
+                className="card"
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <CardGraphic project={project} />
+                <div className="card-body">
+                  <h2>{project.name}</h2>
+                  <p>{project.description}</p>
+                </div>
+              </a>
+            ),
+          )}
+        </div>
       </div>
+      <footer>
+        <a href="mailto:jasmuth@gmail.com">jasmuth@gmail.com</a>
+      </footer>
     </main>
   )
 }
