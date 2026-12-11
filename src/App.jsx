@@ -32,7 +32,7 @@ const projects = [
     name: 'relily',
     description:
       'A fast feedback loop for editing LilyPond files: watch, rebuild to SVG, and live-refresh a browser view.',
-    href: 'https://github.com/skelterjohn/relily',
+    href: '/relily/',
     logo: relilyLogo,
   },
   {

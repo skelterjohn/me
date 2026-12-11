@@ -12,6 +12,10 @@ const pages = [
     html: join(distDir, 'subitosfz/index.html'),
     ssr: 'subitosfz/entry-server-subitosfz.js',
   },
+  {
+    html: join(distDir, 'relily/index.html'),
+    ssr: 'relily/entry-server-relily.js',
+  },
 ]
 
 const root = '<div id="root"></div>'

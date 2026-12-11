@@ -15,6 +15,7 @@ export default defineConfig({
         subitosfz: fileURLToPath(
           new URL('./subitosfz/index.html', import.meta.url),
         ),
+        relily: fileURLToPath(new URL('./relily/index.html', import.meta.url)),
       },
     },
   },
