@@ -64,6 +64,23 @@
   line-height: 1.5;
 }
 
+.relily-get {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.relily-get:hover {
+  background: var(--accent-border);
+}
+
 .relily section {
   margin-top: 32px;
 }

@@ -21,13 +21,25 @@ function RelilyPage() {
                 live-refresh a browser view. Click a note to jump to its spot
                 in the source.
               </p>
+              <a
+                className="relily-get"
+                href="https://github.com/skelterjohn/relily/releases"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get relily →
+              </a>
             </div>
           </div>
 
           <section>
             <h2>What it does</h2>
             <p>
-              Editing LilyPond with any editor (including an AI assistant)
+              Editing{' '}
+              <a href="https://lilypond.org/" target="_blank" rel="noreferrer">
+                LilyPond
+              </a>{' '}
+              with any editor (including an AI assistant)
               usually means switching apps to see the result: save, alt-tab
               to a notation viewer, wait, look, alt-tab back. relily removes
               that context switch — it's not an editor and not a{' '}
