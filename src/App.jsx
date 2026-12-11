@@ -61,7 +61,13 @@ const projects = [
 
 function CardGraphic({ project }) {
   if (project.logo) {
-    return <img className="card-graphic" src={project.logo} alt="" />
+    return (
+      <img
+        className="card-graphic"
+        src={project.logo}
+        alt={`${project.name} logo`}
+      />
+    )
   }
   return (
     <div className="card-graphic" aria-hidden="true">
@@ -118,6 +124,7 @@ function App() {
         </div>
       </div>
       <footer>
+        John Asmuth —{' '}
         <a href="mailto:jasmuth@gmail.com">jasmuth@gmail.com</a>
       </footer>
     </main>

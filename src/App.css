@@ -111,6 +111,8 @@ footer {
   flex: 0 0 auto;
   padding: 16px 20px;
   text-align: center;
+  color: var(--text);
+  font-size: 14px;
 }
 
 footer a {
