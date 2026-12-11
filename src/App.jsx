@@ -39,7 +39,7 @@ const projects = [
     name: 'Subito SFZ',
     description:
       'A low-friction tool for creating SFZ instruments: record samples, trim/select, and write out .sfz + audio files.',
-    href: 'https://github.com/skelterjohn/subitosfz',
+    href: '/subitosfz/',
     logo: subitoLogo,
   },
   {
@@ -84,8 +84,9 @@ function App() {
       </header>
       <div className="cards-scroll">
         <div className="cards">
-          {projects.map((project) =>
-            project.repo ? (
+          {projects.map((project) => {
+            const internal = project.href.startsWith('/')
+            return project.repo ? (
               <div key={project.name} className="card">
                 <CardGraphic project={project} />
                 <div className="card-body">
@@ -110,8 +111,9 @@ function App() {
                 key={project.name}
                 className="card"
                 href={project.href}
-                target="_blank"
-                rel="noreferrer"
+                {...(internal
+                  ? {}
+                  : { target: '_blank', rel: 'noreferrer' })}
               >
                 <CardGraphic project={project} />
                 <div className="card-body">
@@ -119,8 +121,8 @@ function App() {
                   <p>{project.description}</p>
                 </div>
               </a>
-            ),
-          )}
+            )
+          })}
         </div>
       </div>
       <footer>

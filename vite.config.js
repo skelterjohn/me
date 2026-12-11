@@ -1,3 +1,4 @@
+import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -6,5 +7,15 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5174,
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        subitosfz: fileURLToPath(
+          new URL('./subitosfz/index.html', import.meta.url),
+        ),
+      },
+    },
   },
 })
