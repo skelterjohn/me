@@ -97,13 +97,16 @@ function App() {
             if (project.repo) {
               return (
                 <div key={project.name} className="card">
+                  <a
+                    className="card-link-overlay"
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={project.name}
+                  />
                   <CardGraphic project={project} />
                   <div className="card-body">
-                    <h2>
-                      <a href={project.href} target="_blank" rel="noreferrer">
-                        {project.name}
-                      </a>
-                    </h2>
+                    <h2>{project.name}</h2>
                     <p>{project.description}</p>
                     <a
                       className="card-source"

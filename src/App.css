@@ -26,6 +26,7 @@ header {
 }
 
 .card {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 24px;
@@ -39,9 +40,15 @@ header {
     border-color 0.15s;
 }
 
-a.card:hover {
+.card:hover {
   box-shadow: var(--shadow);
   border-color: var(--accent-border);
+}
+
+.card-link-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
 .card-graphic {
@@ -114,6 +121,8 @@ img.card-graphic {
 }
 
 .card-source {
+  position: relative;
+  z-index: 1;
   display: inline-block;
   margin-top: 12px;
   font-size: 13px;
