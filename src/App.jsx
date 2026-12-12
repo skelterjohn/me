@@ -6,6 +6,7 @@ import subitoLogo from './assets/subitosfz-logo.svg'
 import tronimoesLogo from './assets/tronimoes-logo.png'
 import bluebridgeLogo from './assets/bluebridge-logo.svg'
 import primusLogo from './assets/primus-logo.png'
+import youtubeLogo from './assets/youtube-logo.svg'
 
 const projects = [
   {
@@ -57,6 +58,13 @@ const projects = [
     repo: 'https://github.com/skelterjohn/primus',
     logo: primusLogo,
   },
+  {
+    name: 'YouTube',
+    description: 'Videos from skelterjohn.',
+    href: 'https://www.youtube.com/@skelterjohn',
+    logo: youtubeLogo,
+    videos: ['VG2HcP8iLjM', 'Gbnjhe-nD18'],
+  },
 ]
 
 function CardGraphic({ project }) {
@@ -86,27 +94,62 @@ function App() {
         <div className="cards">
           {projects.map((project) => {
             const internal = project.href.startsWith('/')
-            return project.repo ? (
-              <div key={project.name} className="card">
-                <CardGraphic project={project} />
-                <div className="card-body">
-                  <h2>
-                    <a href={project.href} target="_blank" rel="noreferrer">
-                      {project.name}
+            if (project.repo) {
+              return (
+                <div key={project.name} className="card">
+                  <CardGraphic project={project} />
+                  <div className="card-body">
+                    <h2>
+                      <a href={project.href} target="_blank" rel="noreferrer">
+                        {project.name}
+                      </a>
+                    </h2>
+                    <p>{project.description}</p>
+                    <a
+                      className="card-source"
+                      href={project.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Source →
                     </a>
-                  </h2>
-                  <p>{project.description}</p>
-                  <a
-                    className="card-source"
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Source →
-                  </a>
+                  </div>
                 </div>
-              </div>
-            ) : (
+              )
+            }
+            if (project.videos) {
+              return (
+                <div key={project.name} className="card">
+                  <CardGraphic project={project} />
+                  <div className="card-body">
+                    <h2>
+                      <a href={project.href} target="_blank" rel="noreferrer">
+                        {project.name}
+                      </a>
+                    </h2>
+                    <p>{project.description}</p>
+                  </div>
+                  <div className="card-thumbs">
+                    {project.videos.map((id) => (
+                      <a
+                        key={id}
+                        href={`https://www.youtube.com/watch?v=${id}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <img
+                          className="card-thumb"
+                          src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`}
+                          alt="YouTube video thumbnail"
+                          loading="lazy"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )
+            }
+            return (
               <a
                 key={project.name}
                 className="card"

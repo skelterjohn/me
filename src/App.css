@@ -94,6 +94,25 @@ img.card-graphic {
   line-height: 1.4;
 }
 
+.card-thumbs {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+}
+
+.card-thumb {
+  display: block;
+  width: 213px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.card-thumb:hover {
+  border-color: var(--accent-border);
+}
+
 .card-source {
   display: inline-block;
   margin-top: 12px;
