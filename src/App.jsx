@@ -60,7 +60,6 @@ const projects = [
   },
   {
     name: 'YouTube',
-    description: 'Videos from skelterjohn.',
     href: 'https://www.youtube.com/@skelterjohn',
     logo: youtubeLogo,
     videos: ['VG2HcP8iLjM', 'Gbnjhe-nD18'],
@@ -130,7 +129,7 @@ function App() {
                         {project.name}
                       </a>
                     </h2>
-                    <p>{project.description}</p>
+                    {project.description && <p>{project.description}</p>}
                   </div>
                   <div className="card-thumbs">
                     {project.videos.map((id) => (
@@ -148,6 +147,7 @@ function App() {
                         />
                       </a>
                     ))}
+                    <span className="card-more">&lt;more&gt;</span>
                   </div>
                 </div>
               )

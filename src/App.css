@@ -104,7 +104,13 @@ img.card-graphic {
 .card-thumbs {
   flex: 0 0 auto;
   display: flex;
+  align-items: center;
   gap: 10px;
+}
+
+.card-more {
+  color: var(--text);
+  font-size: 13px;
 }
 
 .card-thumb {
